@@ -1,0 +1,29 @@
+function Likebutton(props){
+    const[likes, setLikes]=useState(0);
+
+    function handleLike(){
+        setLikes(likes+1);
+    }
+
+    return(
+        <div>
+            <h2>{props.postTitle}</h2>
+            <p>Likes: {likes}</p>
+            <button onClick={handleLike}>Like ❤️</button>
+            <hr />
+        </div>
+    );
+}
+function App(){
+    return (
+        <div>
+            <h1>Like Button App</h1>
+            {/* passing props to each child */}
+            <LikeButton postTitle="React Basics" />
+            <LikeButton postTitle="Learning Props" />
+            <LikeButton postTitle="Understanding State" />
+        </div>
+    );
+}
+
+export default App;

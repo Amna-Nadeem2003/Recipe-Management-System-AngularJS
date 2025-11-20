@@ -1,0 +1,36 @@
+*{box-sizing:border-box;font-family:Segoe UI, Roboto, Arial, sans-serif}
+body{display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:linear-gradient(180deg,#eef2f7,#dbe7f4)}
+.calculator{width:320px;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(16,24,40,.12);padding:18px}
+.display{background:#0f172a;color:#e6eef8;border-radius:8px;padding:12px;margin-bottom:12px;min-height:64px}
+.result{width:100%;border:0;background:transparent;color:#e6eef8;font-size:28px;text-align:right;padding:6px;outline:none}
+.expression{color:rgba(230,238,248,.66);font-size:14px;text-align:right;min-height:16px}
+.buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.btn{background:#f3f4f6;border:0;padding:14px;border-radius:8px;font-size:18px;cursor:pointer;transition:all .12s}
+.btn:active{transform:translateY(1px)}
+.btn[data-value="+"]{background:#fee2b7}
+.btn[data-value="-"],.btn[data-value="*"]{background:#fef3c7}
+.btn[data-value="/"]{background:#fde68a}
+.btn.equal{grid-column:4/span1;background:#60a5fa;color:#fff}
+.btn.wide{grid-column:1/span2}
+.btn[data-action="clear"]{background:#fca5a5}
+.btn[data-action="back"]{background:#fcd34d}
+@media (max-width:400px){.calculator{width:92vw}}
+
+/* header and menu */
+.calc-header{display:flex;justify-content:flex-end;align-items:center;margin-bottom:8px;position:relative}
+.menu-btn{background:transparent;border:0;font-size:20px;padding:6px 10px;cursor:pointer}
+.menu{position:absolute;right:0;top:36px;background:#fff;border:1px solid #e6eef8;border-radius:8px;box-shadow:0 6px 18px rgba(2,6,23,.08);display:none}
+.menu[aria-hidden="false"]{display:block}
+.menu ul{list-style:none;padding:8px;margin:0}
+.menu li{margin:4px 0}
+.menu button{background:transparent;border:0;padding:6px 10px;cursor:pointer;width:140px;text-align:left}
+
+/* panels */
+.panel{background:#f8fafc;border-radius:8px;padding:8px;margin-bottom:10px}
+.panel.hidden{display:none}
+.sci-buttons{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.conv-row{display:flex;gap:8px;align-items:center;margin:6px 0}
+.conv-row select,.conv-row input{flex:1;padding:8px;border-radius:6px;border:1px solid #d1d5db}
+.conv-result{min-width:80px;padding:8px;background:#fff;border-radius:6px;border:1px solid #e6eef8}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

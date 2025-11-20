@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Calculator</title>
+    <!-- Bootstrap CSS Link --><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5; /* Lighter background */
+        }
+        .full-screen-center {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #calculator {
+            max-width: 380px; /* Slightly wider */
+            background-color: white; /* White background for the calculator itself */
+            border-radius: 1rem; /* More rounded corners */
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1); /* Soft shadow */
+        }
+        #display {
+            font-size: 2.5rem; /* Slightly smaller font for display */
+            height: 4.5rem; /* Consistent height */
+            padding: 0.5rem 1rem;
+            margin-bottom: 1rem; /* Space below display */
+            border-radius: 0.5rem;
+            background-color: #e9ecef; /* Light gray for display */
+            color: #343a40; /* Dark text */
+            display: flex;
+            align-items: flex-end; /* Align text to bottom */
+            justify-content: flex-end; /* Align text to right */
+            overflow: hidden; /* Hide overflow for long numbers */
+            font-weight: 500;
+        }
+        .calculator-btn {
+            border: none;
+            padding: 1rem 0;
+            font-size: 1.5rem;
+            border-radius: 0.5rem; /* Rounded buttons */
+            transition: background-color 0.2s, transform 0.1s; /* Smooth transition */
+            width: 100%;
+            height: 60px; /* Fixed height for consistent buttons */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        .calculator-btn:active {
+            transform: scale(0.98); /* Slight press effect */
+        }
+
+        /* Custom button colors */
+        .btn-blue {
+            background-color: #0d6efd; /* Bootstrap primary blue */
+            color: white;
+        }
+        .btn-blue:hover {
+            background-color: #0b5ed7; /* Darker blue on hover */
+            color: white;
+        }
+        .btn-red {
+            background-color: #dc3545; /* Bootstrap danger red */
+            color: white;
+        }
+        .btn-red:hover {
+            background-color: #bb2d3b; /* Darker red on hover */
+            color: white;
+        }
+        .btn-gray-custom {
+            background-color: #6c757d; /* Bootstrap secondary gray */
+            color: white;
+        }
+        .btn-gray-custom:hover {
+            background-color: #5c636a; /* Darker gray on hover */
+            color: white;
+        }
+        .btn-gray-custom.clear-btn {
+            width: 100%; /* Full width for the C button */
+        }
+    </style>
+</head>
+<body class="full-screen-center">
+
+    <div id="calculator" class="p-4">
+        <div class="text-center mb-3">
+            <span class="d-block text-muted" style="font-size: 2rem; line-height: 0.5;">...</span>
+            <h2 class="text-primary mt-2">Basic Calculator</h2>
+        </div>
+
+        <div id="display" class="text-end">
+            0
+        </div>
+
+        <div id="buttons-grid" class="container-fluid p-0">
+            <div class="row g-2 mb-2">
+                <!-- Numbers 7, 8, 9, and Division / --><div class="col-3"><button class="calculator-btn btn-blue">7</button></div>
+                <div class="col-3"><button class="calculator-btn btn-blue">8</button></div>
+                <div class="col-3"><button class="calculator-btn btn-blue">9</button></div>
+                <div class="col-3"><button class="calculator-btn btn-red">/</button></div>
+            </div>
+
+            <div class="row g-2 mb-2">
+                <!-- Numbers 4, 5, 6, and Multiplication * --><div class="col-3"><button class="calculator-btn btn-blue">4</button></div>
+                <div class="col-3"><button class="calculator-btn btn-blue">5</button></div>
+                <div class="col-3"><button class="calculator-btn btn-blue">6</button></div>
+                <div class="col-3"><button class="calculator-btn btn-red">*</button></div>
+            </div>
+
+            <div class="row g-2 mb-2">
+                <!-- Numbers 1, 2, 3, and Subtraction - --><div class="col-3"><button class="calculator-btn btn-blue">1</button></div>
+                <div class="col-3"><button class="calculator-btn btn-blue">2</button></div>
+                <div class="col-3"><button class="calculator-btn btn-blue">3</button></div>
+                <div class="col-3"><button class="calculator-btn btn-red">-</button></div>
+            </div>
+
+            <div class="row g-2 mb-3">
+                <!-- Number 0, Decimal ., Equals =, and Addition + --><div class="col-3"><button class="calculator-btn btn-blue">0</button></div>
+                <div class="col-3"><button class="calculator-btn btn-blue">.</button></div>
+                <div class="col-3"><button class="calculator-btn btn-red">=</button></div>
+                <div class="col-3"><button class="calculator-btn btn-red">+</button></div>
+            </div>
+
+            <div class="row">
+                <!-- Clear C --><div class="col-12">
+                    <button class="calculator-btn btn-gray-custom clear-btn">C</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JavaScript Bundle (Must be at the end of the body) --><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <!-- JavaScript logic remains largely the same, but 'C' button handler adjusted for new value --><script>
+        // PHASE 3: JAVASCRIPT LOGIC
+        
+        // 1. State Variables to manage the calculation process
+        let displayValue = '0';
+        let firstOperand = null;
+        let operator = null;
+        let waitingForSecondOperand = false;
+
+        // 2. Element References
+        const display = document.getElementById('display');
+        // Select all buttons with the common class
+        const buttons = document.querySelectorAll('.calculator-btn');
+
+        // Function to update the display text
+        function updateDisplay() {
+            // Basic logic to handle long numbers for display size
+            if (displayValue.length > 15) {
+                // Adjust precision for very long numbers to prevent overflow
+                display.textContent = parseFloat(displayValue).toPrecision(8);
+            } else {
+                display.textContent = displayValue;
+            }
+        }
+        
+        // Handles number input
+        function inputDigit(digit) {
+            if (waitingForSecondOperand === true) {
+                // If waiting for the second number, start a fresh input
+                displayValue = digit;
+                waitingForSecondOperand = false;
+            } else {
+                // Append the digit, preventing multiple leading zeros if not already '0'
+                displayValue = displayValue === '0' ? digit : displayValue + digit;
+            }
+            updateDisplay();
+        }
+
+        // Handles the decimal point
+        function inputDecimal(dot) {
+            if (waitingForSecondOperand === true) {
+                // Start a new number with 0.
+                displayValue = '0.';
+                waitingForSecondOperand = false;
+                updateDisplay();
+                return;
+            }
+            // Only allow one decimal point
+            if (!displayValue.includes(dot)) {
+                displayValue += dot;
+            }
+            updateDisplay();
+        }
+
+        // The image doesn't show a '+/-' button, so this function is no longer called
+        // function handleSignChange() {
+        //     const value = parseFloat(displayValue);
+        //     displayValue = String(value * -1);
+        //     updateDisplay();
+        // }
+
+        // Performs the calculation or prepares for the next one
+        function performCalculation(currentOperator) {
+            const inputValue = parseFloat(displayValue);
+
+            // If an operator is already set and we're not waiting for a second operand,
+            // it means the user clicked a new operator to chain operations.
+            // So, calculate the pending operation first.
+            if (firstOperand !== null && operator && !waitingForSecondOperand) {
+                const result = calculate(firstOperand, inputValue, operator);
+                if (!isFinite(result)) {
+                    displayValue = 'Error';
+                    resetStateForError();
+                    return;
+                }
+                displayValue = String(result);
+                firstOperand = result; // The result becomes the new first operand for chaining
+            } else if (firstOperand === null) {
+                // If no first operand, set the current input as the first operand
+                firstOperand = inputValue;
+            }
+
+            // After processing, set the new operator and wait for the next number
+            waitingForSecondOperand = true;
+            operator = currentOperator;
+            updateDisplay();
+        }
+
+        // Core calculation logic
+        function calculate(first, second, op) {
+            // Simple logic for the four main operations
+            switch (op) {
+                case '+': return first + second;
+                case '-': return first - second;
+                case '*': return first * second;
+                case '/': 
+                    if (second === 0) {
+                        return NaN; // Indicate division by zero
+                    }
+                    return first / second;
+                default: return second;
+            }
+        }
+
+        // Resets all state variables
+        function resetCalculator() {
+            displayValue = '0';
+            firstOperand = null;
+            operator = null;
+            waitingForSecondOperand = false;
+            updateDisplay();
+        }
+
+        // Resets state after an error (e.g., division by zero)
+        function resetStateForError() {
+            firstOperand = null;
+            operator = null;
+            waitingForSecondOperand = false;
+        }
+
+        // 3. Event Listener Setup
+        buttons.forEach(button => {
+            button.addEventListener('click', (event) => {
+                const { textContent: value } = event.target;
+                
+                // Determine action based on button content
+                if (/\d/.test(value)) { // Is a number (0-9)
+                    inputDigit(value);
+                } else if (value === '.') { // Is decimal
+                    inputDecimal(value);
+                } else if (value === '+' || value === '-' || value === '*' || value === '/') { // Is an operator
+                    performCalculation(value);
+                } else if (value === '=') { // Is equals
+                    // If there's a first operand and an operator pending, perform the final calculation
+                    if (firstOperand !== null && operator !== null) {
+                        const inputValue = parseFloat(displayValue);
+                        const result = calculate(firstOperand, inputValue, operator);
+                        if (!isFinite(result)) {
+                            displayValue = 'Error';
+                            resetStateForError();
+                        } else {
+                            displayValue = String(result);
+                            firstOperand = null; // Calculation is complete, reset firstOperand
+                            operator = null; // No operator pending
+                            waitingForSecondOperand = true; // Ready for a new input sequence
+                        }
+                    }
+                    updateDisplay();
+                } else if (value === 'C') { // Is clear
+                    resetCalculator();
+                }
+                // The '+/-' button is not present in the new design, so its handler is commented out.
+            });
+        });
+
+        // Initial call to ensure the display shows '0' when loaded
+        updateDisplay();
+    </script>
+</body>
+</html>

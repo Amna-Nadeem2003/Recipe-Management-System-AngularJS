@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<library>
+    <book>
+        <title>To Kill a Mockingbird</title>
+        <author>Harper Lee</author>
+        <year>1960</year>
+        <price>850</price>
+    </book>
+
+    <book>
+        <title>1984</title>
+        <author>George Orwell</author>
+        <year>1949</year>
+        <price>780</price>
+    </book>
+
+    <book>
+        <title>The Great Gatsby</title>
+        <author>F. Scott Fitzgerald</author>
+        <year>1925</year>
+        <price>950</price>
+    </book>
+
+    <book>
+        <title>Pride and Prejudice</title>
+        <author>Jane Austen</author>
+        <year>1813</year>
+        <price>700</price>
+    </book>
+
+    <book>
+        <title>The Catcher in the Rye</title>
+        <author>J.D. Salinger</author>
+        <year>1951</year>
+        <price>820</price>
+    </book>
+
+    <book>
+        <title>The Hobbit</title>
+        <author>J.R.R. Tolkien</author>
+        <year>1937</year>
+        <price>1100</price>
+    </book>
+
+    <book>
+        <title>Harry Potter and the Sorcerer’s Stone</title>
+        <author>J.K. Rowling</author>
+        <year>1997</year>
+        <price>1200</price>
+    </book>
+
+    <book>
+        <title>The Alchemist</title>
+        <author>Paulo Coelho</author>
+        <year>1988</year>
+        <price>950</price>
+    </book>
+
+    <book>
+        <title>Brave New World</title>
+        <author>Aldous Huxley</author>
+        <year>1932</year>
+        <price>890</price>
+    </book>
+
+    <book>
+        <title>The Kite Runner</title>
+        <author>Khaled Hosseini</author>
+        <year>2003</year>
+        <price>1050</price>
+    </book>
+</library>

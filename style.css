@@ -1,0 +1,76 @@
+/* --- Global Styles --- */
+body {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  line-height: 1.6;
+  background-color: #f2f2f2;
+  margin: 20px;
+}
+
+h1 {
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: underline;
+  color: navy;
+}
+
+h2 {
+  margin-top: 30px;
+  color: darkgreen;
+}
+
+/* --- Box Model Example --- */
+.box {
+  margin: 20px auto;
+  padding: 20px;
+  border: 3px solid red;
+  width: 300px;
+  text-align: center;
+  background-color: white;
+}
+
+/* --- Flexbox Layout --- */
+.flex-container {
+  display: flex;
+  justify-content: space-around;
+  background-color: lightblue;
+  padding: 10px;
+  margin: 20px 0;
+}
+
+.flex-item {
+  background-color: teal;
+  color: white;
+  padding: 20px;
+  border-radius: 5px;
+}
+
+/* --- Grid Layout --- */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.grid-item {
+  background-color: orange;
+  padding: 20px;
+  text-align: center;
+  font-weight: bold;
+  border: 2px solid brown;
+}
+
+/* --- Links with Hover --- */
+.links a {
+  color: darkblue;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 0 10px;
+}
+
+.links a:hover {
+  color: red;
+  text-decoration: underline;
+}

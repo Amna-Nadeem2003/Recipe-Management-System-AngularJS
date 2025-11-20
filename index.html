@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="recipeApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Management System (AngularJS)</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+        
+        body { font-family: 'Arial', sans-serif; margin: 20px; background-color: #f4f7f6; }
+        .container { max-width: 1200px; margin: auto; padding: 20px; background-color: #fff; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        h1, h2 { color: #333; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+
+        .recipe-form label { display: block; margin-top: 10px; font-weight: bold; color: #555; }
+        .recipe-form input[type="text"], 
+        .recipe-form textarea { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .recipe-form button { background-color: #007bff; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; margin-top: 20px; transition: background-color 0.3s; }
+        .recipe-form button:hover { background-color: #0056b3; }
+        .ng-invalid.ng-touched { border-color: #dc3545; } /* Client-side validation visual cue */
+        .validation-error { color: #dc3545; font-size: 0.9em; }
+
+        .recipe-list { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px; }
+        .recipe-card { flex: 1 1 calc(33.333% - 20px); min-width: 300px; border: 1px solid #ddd; padding: 15px; border-radius: 8px; background-color: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.05); transition: transform 0.2s; }
+        .recipe-card:hover { transform: translateY(-5px); box-shadow: 0 6px 15px rgba(0,0,0,0.1); }
+        .recipe-card h3 { color: #28a745; margin-top: 0; }
+        .actions button { margin-right: 10px; padding: 5px 10px; border-radius: 4px; border: none; cursor: pointer; }
+        .view-btn { background-color: #ffc107; color: #333; }
+        .edit-btn { background-color: #17a2b8; color: white; }
+        .delete-btn { background-color: #dc3545; color: white; }
+        .actions button:hover { opacity: 0.8; }
+
+        .modal { position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4); display: none; }
+        .modal-content { background-color: #fefefe; margin: 15% auto; padding: 30px; border: 1px solid #888; width: 80%; max-width: 600px; border-radius: 10px; }
+        .close { color: #aaa; float: right; font-size: 28px; font-weight: bold; }
+        .close:hover, .close:focus { color: black; text-decoration: none; cursor: pointer; }
+        
+        .image-placeholder { width: 100%; height: 200px; background-color: #eee; text-align: center; line-height: 200px; margin-bottom: 15px; color: #999; border-radius: 4px; }
+    </style>
+</head>
+<body ng-controller="RecipeController">
+
+    <div class="container">
+        <h1>🍽️ Recipe Management System</h1>
+        
+        <section>
+            <h2>{{ isEditing ? '✏️ Edit Recipe' : '➕ Add New Recipe' }}</h2>
+            <form name="recipeForm" class="recipe-form" ng-submit="saveRecipe()">
+                
+                <label for="title">Title <span class="validation-error" ng-show="recipeForm.title.$invalid && recipeForm.title.$touched">*Required</span></label>
+                <input type="text" id="title" name="title" ng-model="newRecipe.title" required>
+
+                <label for="ingredients">Ingredients (Comma-separated) <span class="validation-error" ng-show="recipeForm.ingredients.$invalid && recipeForm.ingredients.$touched">*Required</span></label>
+                <textarea id="ingredients" name="ingredients" ng-model="newRecipe.ingredients" required></textarea>
+
+                <label for="instructions">Instructions <span class="validation-error" ng-show="recipeForm.instructions.$invalid && recipeForm.instructions.$touched">*Required</span></label>
+                <textarea id="instructions" name="instructions" ng-model="newRecipe.instructions" required></textarea>
+
+                <label for="imageUrl">Image URL (For display)</label>
+                <input type="text" id="imageUrl" name="imageUrl" ng-model="newRecipe.imageUrl">
+
+                <button type="submit" ng-disabled="recipeForm.$invalid">
+                    {{ isEditing ? 'Update Recipe' : 'Add Recipe' }}
+                </button>
+                <button type="button" ng-click="cancelEdit()" ng-show="isEditing">Cancel</button>
+            </form>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>🔍 Recipe List</h2>
+            <input type="text" ng-model="searchQuery" placeholder="Search by title or ingredients..." style="width: 100%; padding: 10px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 4px;">
+            
+            <div ng-show="(recipes | filter:searchQuery).length === 0" style="text-align: center; color: #888; padding: 20px;">
+                No recipes found matching "{{ searchQuery }}".
+            </div>
+
+            <div class="recipe-list">
+                <div class="recipe-card" ng-repeat="recipe in recipes | filter:searchQuery track by $index">
+                    <h3>{{ recipe.title }}</h3>
+                    <p><strong>Ingredients:</strong> {{ recipe.ingredients | limitTo: 60 }}...</p>
+                    <p><strong>Instructions:</strong> {{ recipe.instructions | limitTo: 60 }}...</p>
+                    <div class="actions">
+                        <button class="view-btn" ng-click="viewRecipe(recipe)">View</button>
+                        <button class="edit-btn" ng-click="editRecipe($index)">Edit</button>
+                        <button class="delete-btn" ng-click="deleteRecipe($index)">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="recipeModal" class="modal" ng-show="selectedRecipe">
+            <div class="modal-content">
+                <span class="close" ng-click="closeModal()">&times;</span>
+                <div ng-if="selectedRecipe">
+                    <h2>{{ selectedRecipe.title }}</h2>
+                    <div ng-if="selectedRecipe.imageUrl">
+                        <img ng-src="{{ selectedRecipe.imageUrl }}" alt="Recipe Image" style="max-width: 100%; height: auto; border-radius: 4px; margin-bottom: 15px;">
+                    </div>
+                    <div ng-if="!selectedRecipe.imageUrl" class="image-placeholder">
+                        No Image Provided
+                    </div>
+                    
+                    <h3>Ingredients:</h3>
+                    <ul>
+                        <li ng-repeat="ingredient in selectedRecipe.ingredients.split(',') track by $index">{{ ingredient.trim() }}</li>
+                    </ul>
+
+                    <h3>Instructions:</h3>
+                    <p style="white-space: pre-wrap;">{{ selectedRecipe.instructions }}</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        var app = angular.module('recipeApp', []);
+
+        app.controller('RecipeController', function($scope) {
+            
+            const STORAGE_KEY = 'webEngineeringRecipes';
+            
+            $scope.recipes = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            
+            $scope.newRecipe = {};
+            
+            $scope.isEditing = false;
+            $scope.editIndex = -1;
+            $scope.selectedRecipe = null;
+            $scope.searchQuery = '';
+
+            $scope.saveToLocalStorage = function() {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify($scope.recipes));
+            };
+
+
+            $scope.saveRecipe = function() {
+                if ($scope.recipeForm.$invalid) {
+                    angular.forEach($scope.recipeForm.$error, function (field) {
+                        angular.forEach(field, function(errorField){
+                            errorField.$setTouched();
+                        })
+                    });
+                    return;
+                }
+
+                if ($scope.isEditing) {
+                    $scope.recipes[$scope.editIndex] = angular.copy($scope.newRecipe);
+                    $scope.isEditing = false;
+                    $scope.editIndex = -1;
+                } else {
+                    const newId = new Date().getTime(); 
+                    $scope.recipes.push(angular.extend({ id: newId }, $scope.newRecipe));
+                }
+                
+                $scope.saveToLocalStorage();
+                $scope.newRecipe = {};
+                $scope.recipeForm.$setPristine();
+                $scope.recipeForm.$setUntouched();
+            };
+            $scope.editRecipe = function(index) {
+                $scope.isEditing = true;
+                $scope.editIndex = index;
+                $scope.newRecipe = angular.copy($scope.recipes[index]);
+                window.scrollTo(0, 0); 
+            };
+            $scope.cancelEdit = function() {
+                $scope.isEditing = false;
+                $scope.editIndex = -1;
+                $scope.newRecipe = {};
+                $scope.recipeForm.$setPristine();
+                $scope.recipeForm.$setUntouched();
+            };
+            $scope.deleteRecipe = function(index) {
+                if (confirm('Are you sure you want to delete this recipe?')) {
+                    $scope.recipes.splice(index, 1);
+                    $scope.saveToLocalStorage();
+                }
+            };
+            $scope.viewRecipe = function(recipe) {
+                $scope.selectedRecipe = recipe;
+                document.getElementById('recipeModal').style.display = 'block';
+            };
+            $scope.closeModal = function() {
+                $scope.selectedRecipe = null;
+                document.getElementById('recipeModal').style.display = 'none';
+            };
+        });
+    </script>
+</body>
+</html>
